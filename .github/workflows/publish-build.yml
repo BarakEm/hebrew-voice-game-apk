@@ -37,7 +37,9 @@ jobs:
           test -f hebrew-voice-game.apk
           size=$(stat -c %s hebrew-voice-game.apk)
           echo "build $N, $((size / 1024 / 1024)) MB"
-          if [ "$size" -gt 30000000 ] || [ "$size" -lt 1000000 ]; then
+          # 95 MB: under GitHub's 100 MB limit on a pushed file. Since the
+          # camera game's offline picture model (Dec 2026) an APK is ~61 MB.
+          if [ "$size" -gt 95000000 ] || [ "$size" -lt 1000000 ]; then
             echo "::error::unexpected APK size $size"; exit 1
           fi
           unzip -tq hebrew-voice-game.apk
